@@ -6,6 +6,7 @@ Page({
     avatarUrl: '',
     tempAvatar: '',
     nickNameShow: false,
+    userPoints: '8850',
   },
   onLoad() {
     this.setData({
@@ -58,6 +59,12 @@ Page({
   toMsg() {
     wx.navigateTo({
       url: '/pages/msgInfo/index'
+    })
+  },
+
+  toPoints() {
+    wx.navigateTo({
+      url: '/pages/points/index'
     })
   },
 })

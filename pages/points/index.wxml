@@ -1,0 +1,97 @@
+<view class="points-container">
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <van-icon name="arrow-left" color="#333" size="20" />
+    </view>
+    <view class="title">我的积分</view>
+  </view>
+
+  <view class="points-summary">
+    <view class="summary-card">
+      <view class="points-label">当前积分</view>
+      <view class="points-value">
+        <text class="points-number">{{ currentPoints }}</text>
+        <text class="points-unit">分</text>
+      </view>
+      <view class="points-tip">消费1元获得1积分</view>
+    </view>
+  </view>
+
+  <view class="coupon-section">
+    <view class="section-title">积分兑换优惠券</view>
+    <view class="coupon-list">
+      <view class="coupon-item" wx:for="{{ coupons }}" wx:key="id">
+        <view class="coupon-left">
+          <view class="coupon-value">
+            <text class="value-symbol">¥</text>
+            <text class="value-number">{{ item.value }}</text>
+          </view>
+          <view class="coupon-name">{{ item.name }}</view>
+          <view class="coupon-desc" wx:if="{{ item.minOrderAmount > 0 }}">
+            满{{ item.minOrderAmount }}元可用
+          </view>
+          <view class="coupon-desc" wx:else>
+            无门槛使用
+          </view>
+        </view>
+        <view class="coupon-right">
+          <view class="points-required">
+            <text class="points-text">{{ item.pointsNeeded }}</text>
+            <text class="points-unit-small">积分</text>
+          </view>
+          <van-button
+            class="redeem-btn"
+            type="primary"
+            size="small"
+            bindtap="redeemCoupon"
+            data-id="{{ item.id }}"
+            disabled="{{ currentPoints < item.pointsNeeded }}"
+          >
+            {{ currentPoints < item.pointsNeeded ? '积分不足' : '立即兑换' }}
+          </van-button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="records-section">
+    <view class="section-title">积分明细</view>
+    <view class="records-list">
+      <view class="record-item" wx:for="{{ pointsRecords }}" wx:key="id">
+        <view class="record-info">
+          <view class="record-title">{{ item.source }}</view>
+          <view class="record-desc">{{ item.description }}</view>
+          <view class="record-meta">
+            <text class="record-time">{{ item.createTime }}</text>
+            <text class="record-order" wx:if="{{ item.orderNo }}">订单号: {{ item.orderNo }}</text>
+          </view>
+        </view>
+        <view class="record-amount {{ item.type }}">
+          {{ item.type === 'earn' ? '+' : '' }}{{ item.amount }}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+
+<van-popup
+  show="{{ showSuccessModal }}"
+  position="center"
+  bind:close="closeSuccessModal"
+  custom-style="width: 600rpx; border-radius: 20rpx;"
+>
+  <view class="success-content">
+    <van-icon name="success" size="64" color="#07c160" />
+    <view class="success-title">兑换成功!</view>
+    <view class="success-desc">
+      <text>{{ redeemedCoupon ? redeemedCoupon.name : '' }}</text> 已存入您的账户
+    </view>
+    <van-button
+      class="confirm-btn"
+      type="primary"
+      bindtap="closeSuccessModal"
+    >
+      确定
+    </van-button>
+  </view>
+</van-popup>

@@ -235,3 +235,13 @@ button::after{
   margin-top: 0;
   padding: 24rpx 0;
 }
+
+.points-badge {
+  background: linear-gradient(135deg, #ff976a 0%, #ff6b6b 100%);
+  color: #fff;
+  font-size: 24rpx;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-weight: bold;
+  margin-left: auto;
+}

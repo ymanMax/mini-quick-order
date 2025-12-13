@@ -40,6 +40,13 @@
   <view class="my-bar1">
     <view class="flex align-items-center"
       style="background: #fff;border-bottom: 1px solid #ddd;padding: 0 32rpx;"
+      bind:tap="toPoints">
+      <van-icon size="18" name="gold-coin-o" color="#ff976a" />
+      <button style="width: auto;margin: 0 12rpx;font-size: 30rpx;height: 96rpx;line-height: 96rpx;">我的积分</button>
+      <view class="points-badge">{{ userPoints || '8850' }}</view>
+    </view>
+    <view class="flex align-items-center"
+      style="background: #fff;border-bottom: 1px solid #ddd;padding: 0 32rpx;"
       bind:tap="toMsg">
       <van-icon size="18" name="more-o" color="#333" />
       <button style="width: auto;margin: 0 12rpx;font-size: 30rpx;height: 96rpx;line-height: 96rpx;">消息中心</button>
