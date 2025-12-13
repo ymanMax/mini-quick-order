@@ -11,7 +11,8 @@
     "pages/pay/index",
     "pages/userInfo/index",
     "pages/posterShare/index",
-    "pages/statistics/index"
+    "pages/statistics/index",
+    "pages/points/index"
   ],
   "permission": {
     "scope.userLocation": {
