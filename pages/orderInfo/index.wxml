@@ -8,9 +8,11 @@
     color="#e64340"
     bind:change="onChange">
     <van-tab title-style="line-height: 76rpx;" wx:for="{{ kindList }}" wx:key="index" title="{{ item.dictLabel }}"></van-tab>
+    <van-tab title-style="line-height: 76rpx;" title="排队订单"></van-tab>
   </van-tabs>
   <view class="main_content flex1 overflow_h">
-    <view wx:if="{{ orderList.length }}" class="order_box">
+    <!-- 普通订单列表 -->
+    <view wx:if="{{ activeIndex < kindList.length && orderList.length }}" class="order_box">
       <view class="order_item" wx:for="{{ orderList }}" wx:key="index" bind:tap="toDetail" data-arg="{{item}}">
         <view class="flex justify-content-between align-items-center" style="color: #555;padding: 18rpx 0;border-bottom: 1px solid #ddd;">
           <view class="flex align-items-center">
@@ -44,6 +46,49 @@
       </view>
       <view class="align_center f_size_10" style="margin: 8rpx auto;color: #999;background: #f7f8f9;">-到底啦-</view>
     </view>
-    <van-empty wx:else description="暂无订单" />
+    <van-empty wx:if="{{ activeIndex < kindList.length && !orderList.length }}" description="暂无订单" />
+
+    <!-- 排队订单列表 -->
+    <view wx:if="{{ activeIndex == kindList.length && queueList.length }}" class="order_box">
+      <view class="order_item" wx:for="{{ queueList }}" wx:key="index" bind:tap="toQueueDetail" data-arg="{{item}}">
+        <view class="flex justify-content-between align-items-center" style="color: #555;padding: 18rpx 0;border-bottom: 1px solid #ddd;">
+          <view class="flex align-items-center">
+            <view>排队号：</view>
+            <view style="color: #e64340; font-weight: bold;">{{ item.prefix }}{{ item.queueNumber }}</view>
+          </view>
+          <view class="queue_status">
+            <van-tag wx:if="{{ item.status == 'waiting' }}" type="warning" size="small">排队中</van-tag>
+            <van-tag wx:if="{{ item.status == 'called' }}" type="success" size="small">已叫号</van-tag>
+            <van-tag wx:if="{{ item.status == 'cancelled' }}" type="danger" size="small">已取消</van-tag>
+          </view>
+        </view>
+        <view class="f_size_12" style="padding: 24rpx 0;color: #757575;">
+          <view class="flex align-items-baseline justify-content-between">
+            <view class="f_size_16 f_weight_bold" style="color: #4a4a4a;">{{ item.name }}</view>
+            <view>{{ item.peopleCount }}人</view>
+          </view>
+          <view class="flex align-items-baseline justify-content-between" style="margin: 12rpx 0;">
+            <view>联系电话：{{ item.mobile }}</view>
+            <view>{{ item.createTime }}</view>
+          </view>
+          <view class="flex" wx:if="{{ item.aheadCount !== undefined && item.status == 'waiting' }}"
+            style="background: #fff3cd;padding: 12rpx;border-radius: 8rpx;">
+            <view style="color: #856404;">前面还有 {{ item.aheadCount }} 桌，</view>
+            <view style="color: #856404;">预计等待 {{ item.estimatedWaitTime }} 分钟</view>
+          </view>
+          <view class="flex" wx:if="{{ item.remark }}"
+            style="background: #f7f8f9;padding: 12rpx;margin-top: 12rpx;">
+            <view>备注：</view>
+            <view style="color: #4a4a4a;font-weight: bold;">{{ item.remark }}</view>
+          </view>
+        </view>
+        <view class="flex f_size_13 justify-content-end" style="color: #555;padding: 18rpx 0;border-top: 1px solid #ddd;" wx:if="{{ item.status == 'waiting' }}">
+          <view catch:tap="cancelQueueOrder" data-arg="{{ item }}" style="color: #e64340;padding: 6rpx 12rpx;border: 1px solid #e64340;border-radius: 4rpx;">取消排队</view>
+          <view catch:tap="checkQueueOrderStatus" data-arg="{{ item }}" style="color: #555;padding: 6rpx 12rpx;margin-left: 16rpx;border: 1px solid #999;border-radius: 4rpx;">查看状态</view>
+        </view>
+      </view>
+      <view class="align_center f_size_10" style="margin: 8rpx auto;color: #999;background: #f7f8f9;">-到底啦-</view>
+    </view>
+    <van-empty wx:if="{{ activeIndex == kindList.length && !queueList.length }}" description="暂无排队订单" />
   </view>
 </view>
