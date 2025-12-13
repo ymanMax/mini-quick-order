@@ -44,6 +44,9 @@
 <view class="btn">
   <van-button type="primary" block bind:click="submit" color="#e64340">在线订座</van-button>
 </view>
+<view class="queue-btn">
+  <van-button type="default" block bind:click="showQueuePopup" color="#666">排队取号</van-button>
+</view>
 <view class="profile">座位预留两小时，逾期作废</view>
 
 
@@ -59,5 +62,99 @@
     filter="{{ filter }}"
     bind:confirm="confirm"
     bind:cancel="hideDatetimePop"
+  />
+</van-popup>
+
+<!-- 排队取号弹窗 -->
+<van-popup
+  show="{{ showQueuePopup }}"
+  position="bottom"
+  round
+  custom-style="height: 80%;"
+  bind:close="onQueueClose">
+  <view class="queue-popup">
+    <view class="queue-header">
+      <view class="queue-title">排队取号</view>
+      <view class="queue-desc">当前队列繁忙，请取号后耐心等待</view>
+    </view>
+
+    <!-- 排队信息展示 -->
+    <view class="queue-info" wx:if="{{ queueInfo.queueNumber }}">
+      <view class="queue-number-box">
+        <view class="queue-label">您的号码</view>
+        <view class="queue-number">{{ queueInfo.prefix }}{{ queueInfo.queueNumber }}</view>
+        <view class="queue-time">{{ queueInfo.createTime }}</view>
+      </view>
+
+      <view class="queue-status">
+        <view class="status-item">
+          <view class="status-value">{{ queueInfo.aheadCount }}</view>
+          <view class="status-label">桌在前面等待</view>
+        </view>
+        <view class="status-divider"></view>
+        <view class="status-item">
+          <view class="status-value">{{ queueInfo.estimatedWaitTime }}</view>
+          <view class="status-label">分钟</view>
+        </view>
+      </view>
+
+      <view class="queue-actions">
+        <van-button type="default" block bind:click="checkQueueStatus" size="small">查看排队状态</van-button>
+        <van-button type="danger" block bind:click="cancelQueue" size="small">取消排队</van-button>
+      </view>
+    </view>
+
+    <!-- 取号表单 -->
+    <view class="queue-form" wx:else>
+      <van-field
+        label="姓名"
+        size="large"
+        clearable
+        model:value="{{ queueForm.name }}"
+        placeholder="请输入联系人"
+      />
+      <van-field
+        type="number"
+        label="联系电话"
+        size="large"
+        clearable
+        maxlength="11"
+        model:value="{{ queueForm.mobile }}"
+        placeholder="方便我们联系您"
+      />
+      <van-field
+        label="用餐人数"
+        size="large"
+        readonly
+        value="{{ queueForm.peopleCount }}人"
+        placeholder="选择用餐人数"
+        is-link
+        bindtap="showPeoplePicker"
+      />
+      <van-field
+        label="备注"
+        size="large"
+        clearable
+        model:value="{{ queueForm.remark }}"
+        placeholder="请输入备注"
+      />
+
+      <view class="queue-form-actions">
+        <van-button type="primary" block bind:click="getQueueNumber" color="#e64340">取号</van-button>
+      </view>
+    </view>
+  </view>
+</van-popup>
+
+<!-- 用餐人数选择器 -->
+<van-popup
+  show="{{ showPeoplePicker }}"
+  position="bottom"
+  bind:close="onPeoplePickerClose">
+  <van-picker
+    title="选择用餐人数"
+    columns="{{ peopleCountOptions }}"
+    bind:confirm="onPeopleConfirm"
+    bind:cancel="onPeoplePickerClose"
   />
 </van-popup>
