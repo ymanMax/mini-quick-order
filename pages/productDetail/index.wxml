@@ -1,0 +1,135 @@
+<view class="page-container">
+  <!-- 菜品图片 -->
+  <view class="dish-image-container">
+    <image class="dish-image" src="https://xiaoxiaofeng.com/restaurant-reservation{{dishDetail.img}}" mode="aspectFill"></image>
+  </view>
+
+  <!-- 菜品基本信息 -->
+  <view class="dish-info">
+    <view class="dish-name">{{dishDetail.name}}</view>
+    <view class="dish-price">¥{{dishDetail.price}}</view>
+    <view class="dish-meta">
+      <view class="meta-item">
+        <van-icon name="balance" size="24rpx" color="#666"></van-icon>
+        <text>{{dishDetail.weight}}</text>
+      </view>
+      <view class="meta-item">
+        <van-icon name="clock" size="24rpx" color="#666"></van-icon>
+        <text>{{dishDetail.cookingTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 评分统计 -->
+  <view class="rating-summary">
+    <view class="rating-overview">
+      <view class="average-score">
+        <text class="score-number">{{ratingSummary.averageScore}}</text>
+        <text class="score-unit">分</text>
+      </view>
+      <van-rate value="{{ratingSummary.averageScore}}" allow-half disabled size="28rpx"></van-rate>
+      <view class="total-ratings">{{ratingSummary.totalRatings}}人评价</view>
+    </view>
+    <view class="rating-distribution">
+      <view wx:for="{{['5', '4', '3', '2', '1']}}" wx:key="*this" class="rating-item">
+        <view class="rating-star">{{item}}星</view>
+        <view class="rating-bar">
+          <view class="bar-fill" style="width: {{getRatingPercent(item)}}%;"></view>
+        </view>
+        <view class="rating-count">{{getRatingCount(item)}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜品描述 -->
+  <view class="dish-description">
+    <view class="section-title">菜品描述</view>
+    <view class="description-content">{{dishDetail.description}}</view>
+  </view>
+
+  <!--  ingredients -->
+  <view class="dish-ingredients" wx:if="{{dishDetail.ingredients && dishDetail.ingredients.length > 0}}">
+    <view class="section-title">主要食材</view>
+    <view class="ingredients-list">
+      <view wx:for="{{dishDetail.ingredients}}" wx:key="*this" class="ingredient-tag">{{item}}</view>
+    </view>
+  </view>
+
+  <!-- 评价区域 -->
+  <view class="ratings-section">
+    <view class="section-header" bindtap="toggleRatings">
+      <view class="section-title">用户评价</view>
+      <view class="section-action">
+        <text>查看全部 {{ratingSummary.totalRatings}} 条评价</text>
+        <van-icon name="{{showRatings ? 'arrow-up' : 'arrow-down'}}" size="24rpx" color="#666"></van-icon>
+      </view>
+    </view>
+
+    <!-- 评价列表 -->
+    <view class="ratings-list" wx:if="{{showRatings}}">
+      <view wx:for="{{ratingList}}" wx:key="id" class="rating-item">
+        <!-- 用户信息 -->
+        <view class="user-info">
+          <image class="user-avatar" src="{{item.avatar}}" mode="aspectFill"></image>
+          <view class="user-details">
+            <view class="user-name">{{item.userName}}</view>
+            <van-rate value="{{item.score}}" disabled size="24rpx"></van-rate>
+          </view>
+          <view class="rating-time">{{item.createTime}}</view>
+        </view>
+
+        <!-- 评价内容 -->
+        <view class="rating-content" wx:if="{{item.comment}}">{{item.comment}}</view>
+
+        <!-- 评价图片 -->
+        <view class="rating-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image
+            wx:for="{{item.images}}"
+            wx:key="*this"
+            class="rating-image"
+            src="https://xiaoxiaofeng.com/restaurant-reservation{{item}}"
+            mode="aspectFill"
+            data-urls="{{item.images}}"
+            data-current="{{item}}"
+            bindtap="previewImage"
+          ></image>
+        </view>
+
+        <!-- 商家回复 -->
+        <view class="merchant-reply" wx:if="{{item.reply}}">
+          <view class="reply-header">
+            <van-icon name="service-o" size="24rpx" color="#1989fa"></van-icon>
+            <text class="reply-title">商家回复</text>
+          </view>
+          <view class="reply-content">{{item.reply.content}}</view>
+          <view class="reply-time">{{item.reply.time}}</view>
+        </view>
+
+        <view class="rating-divider"></view>
+      </view>
+
+      <!-- 加载更多 -->
+      <view class="load-more" wx:if="{{loading}}">
+        <van-loading type="spinner" size="24rpx"></van-loading>
+        <text>加载中...</text>
+      </view>
+
+      <!-- 没有更多数据 -->
+      <view class="no-more" wx:if="{{!hasMore && ratingList.length > 0}}">
+        <text>已经到底啦</text>
+      </view>
+
+      <!-- 暂无评价 -->
+      <view class="no-ratings" wx:if="{{ratingList.length === 0 && !loading}}">
+        <van-empty description="暂无评价" image="https://img.yzcdn.cn/vant/empty-image.png"></van-empty>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部返回按钮 -->
+  <view class="bottom-section">
+    <van-button type="primary" size="large" block bindtap="goBack">
+      返回
+    </van-button>
+  </view>
+</view>

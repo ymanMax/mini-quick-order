@@ -17,3 +17,26 @@ page{
 .order_status{
   color: #e64340;
 }
+
+/* 评价区域样式 */
+.evaluate-section {
+  padding: 40rpx 32rpx;
+  background-color: #fff;
+  margin: 20rpx 32rpx;
+  border-radius: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.05);
+}
+
+.evaluate-title {
+  text-align: center;
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 32rpx;
+}
+
+.evaluate-section .van-button {
+  height: 88rpx;
+  font-size: 28rpx;
+  border-radius: 44rpx;
+}
