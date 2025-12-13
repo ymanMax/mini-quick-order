@@ -1,0 +1,370 @@
+/* 页面容器 */
+.page-container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  padding-bottom: 140rpx;
+}
+
+/* 菜品图片 */
+.dish-image-container {
+  width: 100%;
+  height: 400rpx;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+.dish-image {
+  width: 100%;
+  height: 100%;
+}
+
+/* 菜品基本信息 */
+.dish-info {
+  padding: 32rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.dish-name {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 16rpx;
+  line-height: 1.4;
+}
+
+.dish-price {
+  font-size: 36rpx;
+  color: #e64340;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+}
+
+.dish-meta {
+  display: flex;
+  gap: 40rpx;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  font-size: 24rpx;
+  color: #666;
+  gap: 8rpx;
+}
+
+/* 评分统计 */
+.rating-summary {
+  padding: 32rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.rating-overview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32rpx;
+  padding-bottom: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.average-score {
+  display: flex;
+  align-items: baseline;
+}
+
+.score-number {
+  font-size: 72rpx;
+  font-weight: bold;
+  color: #e64340;
+  line-height: 1;
+}
+
+.score-unit {
+  font-size: 28rpx;
+  color: #e64340;
+  margin-left: 8rpx;
+}
+
+.rating-overview .van-rate {
+  flex: 1;
+  margin: 0 32rpx;
+}
+
+.total-ratings {
+  font-size: 24rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+.rating-distribution {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.rating-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.rating-star {
+  font-size: 24rpx;
+  color: #666;
+  min-width: 60rpx;
+}
+
+.rating-bar {
+  flex: 1;
+  height: 8rpx;
+  background-color: #f0f0f0;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  background-color: #e64340;
+  border-radius: 4rpx;
+  transition: width 0.3s ease;
+}
+
+.rating-count {
+  font-size: 22rpx;
+  color: #999;
+  min-width: 60rpx;
+  text-align: right;
+}
+
+/* 菜品描述 */
+.dish-description {
+  padding: 32rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+/* 主要食材 */
+.dish-ingredients {
+  padding: 32rpx;
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 24rpx;
+}
+
+.description-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.ingredients-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.ingredient-tag {
+  padding: 12rpx 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  color: #666;
+  border: 1rpx solid #eee;
+}
+
+/* 评价区域 */
+.ratings-section {
+  background-color: #fff;
+  margin-bottom: 20rpx;
+}
+
+.section-header {
+  padding: 32rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+  cursor: pointer;
+}
+
+.section-header .section-title {
+  margin-bottom: 16rpx;
+}
+
+.section-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 26rpx;
+  color: #666;
+}
+
+/* 评价列表 */
+.ratings-list {
+  padding: 0 32rpx 32rpx;
+}
+
+.rating-item {
+  padding: 32rpx 0;
+}
+
+/* 用户信息 */
+.user-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+}
+
+.user-details {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  flex: 1;
+  margin-left: 16rpx;
+}
+
+.user-avatar {
+  width: 60rpx;
+  height: 60rpx;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+}
+
+.user-name {
+  font-size: 26rpx;
+  color: #333;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200rpx;
+}
+
+.user-details .van-rate {
+  flex: 1;
+}
+
+.rating-time {
+  font-size: 22rpx;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* 评价内容 */
+.rating-content {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 24rpx;
+}
+
+/* 评价图片 */
+.rating-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-bottom: 24rpx;
+}
+
+.rating-image {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 12rpx;
+  background-color: #f0f0f0;
+}
+
+/* 商家回复 */
+.merchant-reply {
+  padding: 24rpx;
+  background-color: #f9f9f9;
+  border-radius: 12rpx;
+  border-left: 4rpx solid #1989fa;
+}
+
+.reply-header {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  margin-bottom: 12rpx;
+}
+
+.reply-title {
+  font-size: 24rpx;
+  font-weight: bold;
+  color: #1989fa;
+}
+
+.reply-content {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 8rpx;
+}
+
+.reply-time {
+  font-size: 20rpx;
+  color: #999;
+  text-align: right;
+}
+
+.rating-divider {
+  height: 1rpx;
+  background-color: #f0f0f0;
+  margin-top: 32rpx;
+}
+
+/* 加载更多 */
+.load-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40rpx 0;
+  gap: 12rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 没有更多数据 */
+.no-more {
+  text-align: center;
+  padding: 40rpx 0;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 暂无评价 */
+.no-ratings {
+  padding: 80rpx 0;
+}
+
+.no-ratings .van-empty {
+  padding: 0;
+}
+
+.no-ratings .van-empty__description {
+  font-size: 26rpx;
+  color: #999;
+}
+
+/* 底部返回按钮 */
+.bottom-section {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24rpx 32rpx;
+  background-color: #fff;
+  box-shadow: 0 -4rpx 16rpx rgba(0, 0, 0, 0.06);
+}
+
+.bottom-section .van-button {
+  height: 88rpx;
+  font-size: 30rpx;
+  border-radius: 44rpx;
+}

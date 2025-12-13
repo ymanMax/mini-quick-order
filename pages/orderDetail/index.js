@@ -6,7 +6,7 @@ Page({
     orderInfo: {},
   },
   onLoad: function (options) {
-    
+
   },
   onShow: function () {
     let pages = getCurrentPages();
@@ -53,6 +53,12 @@ Page({
     app.globalData.orderInfo = this.data.orderInfo;
     wx.navigateTo({
       url: '/pages/pay/index',
+    });
+  },
+  // 跳转到评价页面
+  goToEvaluate() {
+    wx.navigateTo({
+      url: `/pages/orderRating/index?orderId=${this.data.bookId}`,
     });
   },
   async cartStepChange(e) {

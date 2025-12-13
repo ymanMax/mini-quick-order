@@ -1,0 +1,109 @@
+<view class="page-container">
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="title">评价菜品</view>
+    <view class="subtitle">您的评价将帮助我们改进服务</view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="dishes-list">
+    <view wx:for="{{dishesList}}" wx:key="id" class="dish-item">
+      <!-- 菜品信息 -->
+      <view class="dish-info">
+        <image class="dish-image" src="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}" mode="aspectFill"></image>
+        <view class="dish-details">
+          <view class="dish-name">{{item.name}}</view>
+          <view class="dish-price">¥{{item.price}}</view>
+          <view class="dish-quantity">x{{item.quantity}}</view>
+        </view>
+      </view>
+
+      <!-- 评分 -->
+      <view class="rating-section">
+        <view class="rating-label">评分</view>
+        <van-rate
+          value="{{ratingForm[item.id].score}}"
+          allow-half="{{false}}"
+          size="36rpx"
+          data-dish-id="{{item.id}}"
+          bind:change="onScoreChange"
+        />
+        <view class="score-text">{{ratingForm[item.id].score}}分</view>
+      </view>
+
+      <!-- 评价内容 -->
+      <view class="comment-section">
+        <view class="comment-label">评价内容</view>
+        <van-field
+          value="{{ratingForm[item.id].comment}}"
+          placeholder="分享您的用餐体验..."
+          border="{{false}}"
+          maxlength="500"
+          data-dish-id="{{item.id}}"
+          bind:change="onCommentInput"
+        >
+          <view slot="label" class="field-label"></view>
+        </van-field>
+        <view class="comment-count">{{ratingForm[item.id].comment.length}}/500</view>
+      </view>
+
+      <!-- 图片上传 -->
+      <view class="image-section">
+        <view class="image-label">上传图片 (最多6张)</view>
+        <van-uploader
+          file-list="{{ratingForm[item.id].images}}"
+          max-count="6"
+          accept="image/*"
+          data-dish-id="{{item.id}}"
+          bind:after-read="onImageUpload"
+          bind:delete="onImageDelete"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部提交按钮 -->
+  <view class="bottom-section">
+    <van-button
+      type="primary"
+      size="large"
+      block
+      loading="{{submitting}}"
+      bindtap="submitRating"
+      class="submit-button"
+    >
+      提交评价
+    </van-button>
+    <view class="reward-hint">完成评价可获得 <text class="highlight">100积分</text> 奖励</view>
+  </view>
+
+  <!-- 积分奖励弹窗 -->
+  <van-popup
+    show="{{showRewardModal}}"
+    close-on-click-outside="{{false}}"
+    close-on-popstate="{{false}}"
+    position="center"
+    custom-style="width: 600rpx; border-radius: 24rpx;"
+  >
+    <view class="reward-modal">
+      <view class="reward-icon">
+        <van-icon name="success" size="80rpx" color="#07c160"></van-icon>
+      </view>
+      <view class="reward-title">评价成功</view>
+      <view class="reward-desc">感谢您的评价，您获得了</view>
+      <view class="reward-points">
+        <text class="points-number">{{rewardPoints}}</text>
+        <text class="points-unit">积分</text>
+      </view>
+      <van-button
+        type="primary"
+        size="large"
+        block
+        bindtap="closeRewardModal"
+        class="confirm-button"
+      >
+        确定
+      </van-button>
+    </view>
+  </van-popup>
+</view>

@@ -52,6 +52,14 @@
     <view>共计</view>
     <view class="f_size_16 flex1 align_right order_status" style="padding-left: 24rpx;">￥{{ orderInfo.totalPrice }}</view>
   </view>
+  <!-- 评价菜品按钮 -->
+  <view class="evaluate-section" wx:if="{{ orderInfo.payStatus && orderInfo.reservationStatus >= 3 }}">
+    <view class="evaluate-title">评价本次用餐</view>
+    <van-button type="primary" block size="large" bindtap="goToEvaluate">
+      评价菜品
+    </van-button>
+  </view>
+
   <view class="bottom"></view>
   <van-submit-bar price="{{ orderInfo.depositPrice*100 }}"
     tip="{{ orderInfo.reservationStatus < 2 }}"
