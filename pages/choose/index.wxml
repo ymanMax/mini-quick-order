@@ -1,31 +1,117 @@
-<view class="box1" wx:if="{{ categories.length }}">
-  <view class="box-1">
-    <van-sidebar style="text-align: center;">
-      <van-sidebar-item
-        wx:for="{{categories}}"
-        wx:key="id"
-        title="{{item.dictLabel}}"
-        data-idx="{{index}}" bind:click="categoryClick"
-      />
-    </van-sidebar>
-  </view>
-  <scroll-view class="box-2" scroll-y="true">
-    <van-empty wx:if="{{!goods.length}}" description="暂无商品" />
-    <van-card
-      wx:for="{{goods}}" wx:key="id"
-      centered="true"
-      lazy-load="true"
-      price="{{item.dishesPrice}}"
-      desc="{{ item.simpleDesc }}"
-      thumb-mode="aspectFill"
-      tag="{{ item.hasNum ? item.hasNum : '' }}"
-      title="{{item.name}}"
-      thumb="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}">
-      <view class="goods-btn" slot="footer">
-        <van-icon name="add" color="#e64340" size="50rpx" data-idx="{{index}}" bind:click="addCart" />
+<view wx:if="{{ categories.length }}">
+  <!-- 标签页切换 -->
+  <van-tabs active="{{ activeTab }}" bind:change="onTabChange">
+    <van-tab title="分类点餐">
+      <view class="box1">
+        <view class="box-1">
+          <van-sidebar style="text-align: center;">
+            <van-sidebar-item
+              wx:for="{{categories}}"
+              wx:key="id"
+              title="{{item.dictLabel}}"
+              data-idx="{{index}}" bind:click="categoryClick"
+            />
+          </van-sidebar>
+        </view>
+        <scroll-view class="box-2" scroll-y="true">
+          <van-empty wx:if="{{!goods.length}}" description="暂无商品" />
+          <van-card
+            wx:for="{{goods}}" wx:key="id"
+            centered="true"
+            lazy-load="true"
+            price="{{item.dishesPrice}}"
+            desc="{{ item.simpleDesc }}"
+            thumb-mode="aspectFill"
+            tag="{{ item.hasNum ? item.hasNum : '' }}"
+            title="{{item.name}}"
+            thumb="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}">
+            <view class="goods-btn" slot="footer">
+              <van-icon name="add" color="#e64340" size="50rpx" data-idx="{{index}}" bind:click="addCart" />
+            </view>
+          </van-card>
+        </scroll-view>
       </view>
-    </van-card>
-  </scroll-view>
+    </van-tab>
+
+    <van-tab title="智能推荐">
+      <scroll-view class="recommend-container" scroll-y="true">
+        <!-- 您可能喜欢 -->
+        <view class="recommend-section">
+          <view class="section-title">
+            <van-icon name="like-o" color="#ff4d4f" />
+            <text>您可能喜欢</text>
+          </view>
+          <view class="goods-list">
+            <van-card
+              wx:for="{{recommendData.mayLike}}"
+              wx:key="id"
+              centered="true"
+              lazy-load="true"
+              price="{{item.dishesPrice}}"
+              desc="{{ item.simpleDesc }}"
+              thumb-mode="aspectFill"
+              tag="{{ item.hasNum ? item.hasNum : '' }}"
+              title="{{item.name}}"
+              thumb="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}">
+              <view class="goods-btn" slot="footer">
+                <van-icon name="add" color="#e64340" size="50rpx" data-idx="{{index}}" data-type="mayLike" bind:click="addRecommendCart" />
+              </view>
+            </van-card>
+          </view>
+        </view>
+
+        <!-- 大家都在点 -->
+        <view class="recommend-section">
+          <view class="section-title">
+            <van-icon name="fire-o" color="#faad14" />
+            <text>大家都在点</text>
+          </view>
+          <view class="goods-list">
+            <van-card
+              wx:for="{{recommendData.hot}}"
+              wx:key="id"
+              centered="true"
+              lazy-load="true"
+              price="{{item.dishesPrice}}"
+              desc="{{ item.simpleDesc }}"
+              thumb-mode="aspectFill"
+              tag="{{ item.hasNum ? item.hasNum : '' }}"
+              title="{{item.name}}"
+              thumb="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}">
+              <view class="goods-btn" slot="footer">
+                <van-icon name="add" color="#e64340" size="50rpx" data-idx="{{index}}" data-type="hot" bind:click="addRecommendCart" />
+              </view>
+            </van-card>
+          </view>
+        </view>
+
+        <!-- 新品推荐 -->
+        <view class="recommend-section">
+          <view class="section-title">
+            <van-icon name="gift-o" color="#52c41a" />
+            <text>新品推荐</text>
+          </view>
+          <view class="goods-list">
+            <van-card
+              wx:for="{{recommendData.new}}"
+              wx:key="id"
+              centered="true"
+              lazy-load="true"
+              price="{{item.dishesPrice}}"
+              desc="{{ item.simpleDesc }}"
+              thumb-mode="aspectFill"
+              tag="{{ item.hasNum ? item.hasNum : '' }}"
+              title="{{item.name}}"
+              thumb="https://xiaoxiaofeng.com/restaurant-reservation{{item.img}}">
+              <view class="goods-btn" slot="footer">
+                <van-icon name="add" color="#e64340" size="50rpx" data-idx="{{index}}" data-type="new" bind:click="addRecommendCart" />
+              </view>
+            </van-card>
+          </view>
+        </view>
+      </scroll-view>
+    </van-tab>
+  </van-tabs>
 </view>
 <van-empty style="margin-top: 30%;" wx:else description="暂无商品" />
 

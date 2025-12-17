@@ -8,80 +8,348 @@ Page({
     goods: [],
     showCartPop: false, // 是否显示购物车列表
     showGoodsDetailPOP: false, // 是否显示商品详情
+    activeTab: 0, // 0: 分类点餐, 1: 智能推荐
+
+    // 用户口味偏好设置
+    userPreferences: {
+      spiciness: [' mild', 'spicy', 'very_spicy'], // 用户能接受的辣度
+      priceRange: [0, 100], // 价格区间
+      tasteTags: ['辣', '咸香', '海鲜', '甜品'] // 用户偏好的口味标签
+    },
+
+    // 智能推荐数据
+    recommendData: {
+      mayLike: [
+        {
+          id: 101,
+          name: '川味宫保鸡丁',
+          dishesPrice: 28,
+          simpleDesc: '经典川菜，鸡肉嫩滑，花生香脆',
+          img: '/images/dishes/101.jpg',
+          tasteTags: ['辣', '咸香', '下饭菜'],
+          spiciness: 'spicy',
+          price: 28
+        },
+        {
+          id: 102,
+          name: '麻婆豆腐',
+          dishesPrice: 22,
+          simpleDesc: '麻辣鲜香，豆腐嫩滑，川菜代表',
+          img: '/images/dishes/102.jpg',
+          tasteTags: ['麻辣', '嫩滑', '经典'],
+          spiciness: 'very_spicy',
+          price: 22
+        }
+      ],
+      hot: [
+        {
+          id: 201,
+          name: '招牌红烧肉',
+          dishesPrice: 38,
+          simpleDesc: '肥而不腻，入口即化，桌桌必点',
+          img: '/images/dishes/201.jpg',
+          tasteTags: ['甜香', '软糯', '招牌菜'],
+          spiciness: 'mild',
+          price: 38
+        },
+        {
+          id: 202,
+          name: '蒜蓉粉丝蒸扇贝',
+          dishesPrice: 48,
+          simpleDesc: '新鲜扇贝，蒜蓉香郁，粉丝吸收鲜美汤汁',
+          img: '/images/dishes/202.jpg',
+          tasteTags: ['海鲜', '蒜蓉', '鲜美'],
+          spiciness: 'mild',
+          price: 48
+        },
+        {
+          id: 203,
+          name: '扬州炒饭',
+          dishesPrice: 25,
+          simpleDesc: '粒粒分明，配料丰富，经典主食',
+          img: '/images/dishes/203.jpg',
+          tasteTags: ['清淡', '营养', '主食'],
+          spiciness: 'mild',
+          price: 25
+        }
+      ],
+      new: [
+        {
+          id: 301,
+          name: '泰式咖喱虾',
+          dishesPrice: 58,
+          simpleDesc: '香浓咖喱，新鲜大虾，泰国风味',
+          img: '/images/dishes/301.jpg',
+          tasteTags: ['咖喱', '海鲜', '泰式'],
+          spiciness: 'mild',
+          price: 58
+        },
+        {
+          id: 302,
+          name: '抹茶提拉米苏',
+          dishesPrice: 28,
+          simpleDesc: '细腻抹茶，浓郁奶香，甜蜜收尾',
+          img: '/images/dishes/302.jpg',
+          tasteTags: ['甜品', '抹茶', '细腻'],
+          spiciness: 'mild',
+          price: 28
+        }
+      ]
+    },
 
     showPingtuanPop: false,
     share_goods_id: undefined,
     share_pingtuan_open_id: undefined,
     lijipingtuanbuy: false,
     pingtuan_open_id: undefined
-  },  
+  },
   onLoad: function (options) {
     this.setData({
       bookId: options.id,
       noBack: options.type
     })
     this.getCartInfo(options.id)
+    // 初始化时根据用户偏好过滤推荐数据
+    this.filterRecommendationsByPreferences()
+  },
+
+  // 根据用户口味偏好过滤推荐数据
+  filterRecommendationsByPreferences() {
+    const { recommendData, userPreferences } = this.data
+    const { spiciness: preferredSpiciness, priceRange, tasteTags: preferredTasteTags } = userPreferences
+
+    // 过滤函数
+    const filterDish = (dish) => {
+      // 检查辣度
+      const matchesSpiciness = preferredSpiciness.includes(dish.spiciness)
+
+      // 检查价格区间
+      const matchesPrice = dish.price >= priceRange[0] && dish.price <= priceRange[1]
+
+      // 检查口味标签（至少匹配一个）
+      const matchesTaste = preferredTasteTags.some(tag =>
+        dish.tasteTags.some(dishTag => dishTag.includes(tag))
+      )
+
+      return matchesSpiciness && matchesPrice && matchesTaste
+    }
+
+    // 过滤各个推荐类别的数据
+    const filteredRecommendData = {
+      mayLike: recommendData.mayLike.filter(filterDish),
+      hot: recommendData.hot.filter(filterDish),
+      new: recommendData.new.filter(filterDish)
+    }
+
+    this.setData({
+      recommendData: filteredRecommendData
+    })
   },
   onShow: function(){
     
   },
-  // 获取购物车信息
+  // 获取购物车信息 - Mock版本
   getCartInfo(bookId, fresh) {
-    app.request('get', `applet/order/${bookId}`, {}, (res) => {
-      if (res.code == '0000') {
-        const tempObj = res.data || {};
-        tempObj.orderTm = app.formatTime(tempObj.reservationDate);
-        this.setData({
-          orderInfo: tempObj,
-        });
-        if (fresh) {
-          this.dealNum(this.data.goods)
-        } else {
-          this.categories()
-        }
-        return;
+    // Mock数据
+    const mockData = {
+      code: '0000',
+      data: {
+        id: bookId,
+        totalPrice: 0,
+        depositPrice: 0,
+        orderDishesModels: [],
+        reservationDate: new Date().toISOString()
       }
+    };
+
+    const tempObj = mockData.data || {};
+    tempObj.orderTm = app.formatTime ? app.formatTime(tempObj.reservationDate) : tempObj.reservationDate;
+    this.setData({
+      orderInfo: tempObj,
+    });
+    if (fresh) {
+      this.dealNum(this.data.goods)
+    } else {
       this.categories()
-      app.toast(res.data);
-    });
+    }
   },
-  // 获取分类
+
+  // 获取分类 - Mock版本
   categories() {
-    app.request('get', 'applet/user/getDictByCode/dishes_type', {
-      query: {},
-      page: {
-        size: 20,
-        current: 1,
+    // Mock分类数据
+    const mockCategories = [
+      {
+        id: 1,
+        dictLabel: '川菜',
+        dictValue: 'chuan_cai',
+        badge: 0
       },
-    }, (res) => {
-      if (res.code == '0000') {
-        this.setData({
-          categories: res.data || [],
-          categorySelected: res.data[0] || {}
-        });
-        this.getGoodsList()
-        return;
+      {
+        id: 2,
+        dictLabel: '粤菜',
+        dictValue: 'yue_cai',
+        badge: 0
+      },
+      {
+        id: 3,
+        dictLabel: '湘菜',
+        dictValue: 'xiang_cai',
+        badge: 0
+      },
+      {
+        id: 4,
+        dictLabel: '主食',
+        dictValue: 'staple_food',
+        badge: 0
+      },
+      {
+        id: 5,
+        dictLabel: '甜品',
+        dictValue: 'dessert',
+        badge: 0
       }
-      app.toast(res.data);
+    ];
+
+    this.setData({
+      categories: mockCategories,
+      categorySelected: mockCategories[0] || {}
     });
+    this.getGoodsList()
   },
+
+  // 获取商品列表 - Mock版本
   getGoodsList() {
-    app.request('post', 'applet/dishes/getPageList', {
-      query: {
-        type: this.data.categorySelected.dictValue,
-      },
-      page: {
-        size: 20,
-        current: 1,
-      },
-    }, (res) => {
-      if (res.code == '0000') {
-        const { records = [] } = res.data
-        this.dealNum(records)
-        return
-      }
-      app.toast(res.data);
-    });
+    // 根据不同分类返回不同的Mock商品数据
+    const category = this.data.categorySelected.dictValue;
+    let mockGoods = [];
+
+    switch(category) {
+      case 'chuan_cai':
+        mockGoods = [
+          {
+            id: 1,
+            name: '麻婆豆腐',
+            dishesPrice: 22,
+            simpleDesc: '麻辣鲜香，豆腐嫩滑，川菜代表',
+            img: '/images/dishes/ma_po_tofu.jpg',
+            hasNum: 0
+          },
+          {
+            id: 2,
+            name: '宫保鸡丁',
+            dishesPrice: 28,
+            simpleDesc: '经典川菜，鸡肉嫩滑，花生香脆',
+            img: '/images/dishes/gong_bao_ji_ding.jpg',
+            hasNum: 0
+          },
+          {
+            id: 3,
+            name: '水煮鱼',
+            dishesPrice: 58,
+            simpleDesc: '鲜嫩鱼片，麻辣过瘾，川菜名菜',
+            img: '/images/dishes/shui_zhu_yu.jpg',
+            hasNum: 0
+          }
+        ];
+        break;
+
+      case 'yue_cai':
+        mockGoods = [
+          {
+            id: 4,
+            name: '白切鸡',
+            dishesPrice: 45,
+            simpleDesc: '皮爽肉嫩，原汁原味，粤菜经典',
+            img: '/images/dishes/bai_qie_ji.jpg',
+            hasNum: 0
+          },
+          {
+            id: 5,
+            name: '蒸蛋羹',
+            dishesPrice: 15,
+            simpleDesc: '嫩滑如丝，营养丰富，老少皆宜',
+            img: '/images/dishes/zheng_dan_geng.jpg',
+            hasNum: 0
+          },
+          {
+            id: 6,
+            name: '烧鹅',
+            dishesPrice: 68,
+            simpleDesc: '皮脆肉嫩，肥而不腻，粤菜名菜',
+            img: '/images/dishes/shao_e.jpg',
+            hasNum: 0
+          }
+        ];
+        break;
+
+      case 'xiang_cai':
+        mockGoods = [
+          {
+            id: 7,
+            name: '辣椒炒肉',
+            dishesPrice: 32,
+            simpleDesc: '辣椒香郁，肉片嫩滑，湘菜代表',
+            img: '/images/dishes/la_jiao_chao_rou.jpg',
+            hasNum: 0
+          },
+          {
+            id: 8,
+            name: '剁椒鱼头',
+            dishesPrice: 55,
+            simpleDesc: '鱼头鲜嫩，剁椒香辣，湘菜名菜',
+            img: '/images/dishes/duo_jiao_yu_tou.jpg',
+            hasNum: 0
+          }
+        ];
+        break;
+
+      case 'staple_food':
+        mockGoods = [
+          {
+            id: 9,
+            name: '扬州炒饭',
+            dishesPrice: 25,
+            simpleDesc: '粒粒分明，配料丰富，经典主食',
+            img: '/images/dishes/yang_zhou_chao_fan.jpg',
+            hasNum: 0
+          },
+          {
+            id: 10,
+            name: '白米饭',
+            dishesPrice: 3,
+            simpleDesc: '香软可口，主食必备',
+            img: '/images/dishes/bai_mi_fan.jpg',
+            hasNum: 0
+          }
+        ];
+        break;
+
+      case 'dessert':
+        mockGoods = [
+          {
+            id: 11,
+            name: '提拉米苏',
+            dishesPrice: 28,
+            simpleDesc: '细腻口感，浓郁奶香，经典甜品',
+            img: '/images/dishes/ti_la_mi_su.jpg',
+            hasNum: 0
+          },
+          {
+            id: 12,
+            name: '芒果布丁',
+            dishesPrice: 18,
+            simpleDesc: 'Q弹爽滑，芒果香甜，夏日必备',
+            img: '/images/dishes/mang_guo_bu_ding.jpg',
+            hasNum: 0
+          }
+        ];
+        break;
+
+      default:
+        mockGoods = [];
+    }
+
+    this.dealNum(mockGoods);
   },
   dealNum(records) {
     const { orderDishesModels } = this.data.orderInfo
@@ -108,22 +376,28 @@ Page({
     }
     this.sendCart(tempOrder)
   },
+  // 发送购物车数据 - Mock版本
   sendCart(tempOrder) {
-    app.request('post', 'applet/order/changeOrderDishes', {
-      orderDishesModels: tempOrder,
-      id: this.data.bookId,
-    }, (res) => {
-      if (res.code != '0000') {
-        wx.showToast({
-          title: res.msg,
-          icon: 'none'
-        })
-      } else {
-        this.setData({
-          'orderInfo.orderDishesModels': tempOrder
-        })
-        this.getCartInfo(this.data.bookId, true); // 刷新购物车
-      }
+    wx.hideLoading();
+
+    // 计算总价格
+    let totalPrice = 0;
+    tempOrder.forEach(item => {
+      totalPrice += item.dishesPrice * item.dishesNum;
+    });
+
+    // 更新本地数据
+    this.setData({
+      'orderInfo.orderDishesModels': tempOrder,
+      'orderInfo.totalPrice': totalPrice
+    });
+
+    // 刷新购物车
+    this.getCartInfo(this.data.bookId, true);
+
+    wx.showToast({
+      title: '添加成功',
+      icon: 'success'
     });
   },
   addCart(e) {
@@ -581,6 +855,35 @@ Page({
       goods
     })
   },
+  // 标签页切换
+  onTabChange(e) {
+    this.setData({
+      activeTab: e.detail.index
+    })
+  },
+
+  // 添加推荐商品到购物车
+  addRecommendCart(e) {
+    const { idx, type } = e.currentTarget.dataset
+    const recommendItem = this.data.recommendData[type][idx]
+    wx.showLoading({
+      title: '',
+    })
+    const { orderDishesModels } = this.data.orderInfo
+    const tempOrder = JSON.parse(JSON.stringify(orderDishesModels))
+    const hasIndex = tempOrder.findIndex(item => item.dishesId == recommendItem.id)
+    if (hasIndex > -1) {
+      tempOrder[hasIndex].dishesNum += 1
+    } else {
+      tempOrder.push({
+        dishesNum: 1,
+        dishesId: recommendItem.id,
+        dishesPrice: recommendItem.dishesPrice
+      })
+    }
+    this.sendCart(tempOrder)
+  },
+
   goGoodsDetail(e) {
     const index = e.currentTarget.dataset.idx
     const goodsId = this.data.goods[index].id
