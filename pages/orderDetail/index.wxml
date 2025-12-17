@@ -47,16 +47,40 @@
     <view>订单状态</view>
     <view class="flex1 align_right order_status" style="padding-left: 24rpx;">{{ orderStatus }}</view>
   </view>
+  <!-- 拼单信息 -->
+  <view class="share-info" style="padding: 0 32rpx;line-height: 60rpx;border-bottom: 1px solid #ddd;">
+    <view class="f_size_12 f_weight_bold" style="color: #333;">拼单信息</view>
+    <view class="flex flex-wrap" style="margin-top: 10rpx;">
+      <view wx:for="{{ orderInfo.sharers }}" wx:key="userId" class="sharer-item">
+        <image src="{{ item.avatar }}" class="sharer-avatar"></image>
+        <text class="sharer-name">{{ item.userName }}</text>
+        <text class="sharer-status" style="color: {{ item.isPaid ? '#07c160' : '#ff4d4f' }}">{{ item.isPaid ? '已支付' : '待支付' }}</text>
+      </view>
+    </view>
+  </view>
+
   <view class="flex justify-content-between f_size_12 f_weight_bold"
     style="color: #333;padding: 0 32rpx;line-height: 84rpx;border-bottom: 1px solid #ddd;">
     <view>共计</view>
     <view class="f_size_16 flex1 align_right order_status" style="padding-left: 24rpx;">￥{{ orderInfo.totalPrice }}</view>
   </view>
   <view class="bottom"></view>
-  <van-submit-bar price="{{ orderInfo.depositPrice*100 }}"
-    tip="{{ orderInfo.reservationStatus < 2 }}"
-    label="定金 "
-    button-text="{{ orderInfo.payStatus ? '确定' : '立即支付' }}" bindtap="goCreateOrder">
-    <view slot="tip" wx:if="{{ orderInfo.reservationStatus < 2 }}">小王中餐厅有很多特色菜品，<text style="color: blue;" catch:tap="addMore">去点菜</text></view>
-  </van-submit-bar>
+  <!-- 分享和支付按钮区域 -->
+  <view class="share-and-pay-area">
+    <van-button type="primary" size="large" bindtap="shareOrder" class="share-button">
+      分享订单
+    </van-button>
+    <van-button type="success" size="large" bindtap="joinGroupOrder" class="join-button">
+      加入拼单
+    </van-button>
+    <van-button type="warning" size="large" bindtap="payIndividually" class="pay-button">
+      单独支付
+    </van-button>
+    <van-submit-bar price="{{ orderInfo.depositPrice*100 }}"
+      tip="{{ orderInfo.reservationStatus < 2 }}"
+      label="定金 "
+      button-text="{{ orderInfo.payStatus ? '确定' : '立即支付' }}" bindtap="goCreateOrder">
+      <view slot="tip" wx:if="{{ orderInfo.reservationStatus < 2 }}">小王中餐厅有很多特色菜品，<text style="color: blue;" catch:tap="addMore">去点菜</text></view>
+    </van-submit-bar>
+  </view>
 </block>
